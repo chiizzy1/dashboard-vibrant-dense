@@ -46,11 +46,11 @@ export function RevenueBreakdownChart({ period, onPeriodChange }: RevenueBreakdo
       <div className="flex-1 w-full flex items-end gap-4 px-2 pb-2 relative overflow-hidden">
         {/* Y Axis Labels */}
         <div className="absolute left-0 h-[260px] flex flex-col justify-between text-xs text-slate-400 pointer-events-none">
-          <span>${Math.round(maxTotal / 1000)}k</span>
-          <span>${Math.round((maxTotal * 0.75) / 1000)}k</span>
-          <span>${Math.round((maxTotal * 0.5) / 1000)}k</span>
-          <span>${Math.round((maxTotal * 0.25) / 1000)}k</span>
-          <span>$0</span>
+          {[1, 0.75, 0.5, 0.25, 0].map((pct) => {
+            const val = Math.round(maxTotal * pct);
+            const label = val >= 1000 ? `$${Math.round(val / 1000)}k` : `$${val}`;
+            return <span key={pct}>{label}</span>;
+          })}
         </div>
 
         <AnimatePresence mode="wait">
