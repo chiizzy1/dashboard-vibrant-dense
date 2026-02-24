@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MetricsFlow Command Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3b82f6", // Electric Blue
+                        "secondary": "#8b5cf6", // Vivid Purple
+                        "accent": "#f43f5e", // Coral
+                        "success": "#10b981", // Emerald
+                        "background-light": "#f3f4f6",
+                        "background-dark": "#101722",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'soft': '0 2px 10px rgba(0, 0, 0, 0.03)',
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light text-slate-900 font-display antialiased selection:bg-primary/20 selection:text-primary">
+<div class="flex h-screen w-full overflow-hidden">
+<!-- Sidebar -->
+<aside class="hidden w-64 flex-col border-r border-gray-200 bg-white md:flex">
+<div class="flex h-16 items-center gap-3 px-6 border-b border-gray-100">
+<div class="flex size-8 items-center justify-center rounded-lg bg-primary text-white">
+<span class="material-symbols-outlined text-xl">dataset</span>
+</div>
+<span class="text-lg font-bold tracking-tight text-slate-900">MetricsFlow</span>
+</div>
+<div class="flex flex-1 flex-col justify-between overflow-y-auto p-4">
+<nav class="space-y-1">
+<a class="flex items-center gap-3 rounded-lg bg-primary/10 px-4 py-3 text-sm font-medium text-primary" href="#">
+<span class="material-symbols-outlined fill-1">dashboard</span>
+                        Overview
+                    </a>
+<a class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-slate-600 hover:bg-gray-50 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+                        Analytics
+                    </a>
+<a class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-slate-600 hover:bg-gray-50 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+                        Customers
+                    </a>
+<a class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-slate-600 hover:bg-gray-50 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+                        Finance
+                    </a>
+<div class="my-4 border-t border-gray-100"></div>
+<p class="px-4 pb-2 text-xs font-semibold uppercase text-slate-400">Settings</p>
+<a class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-slate-600 hover:bg-gray-50 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+                        Preferences
+                    </a>
+<a class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-slate-600 hover:bg-gray-50 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined">integration_instructions</span>
+                        Integrations
+                    </a>
+</nav>
+<div class="mt-auto">
+<div class="flex items-center gap-3 rounded-xl border border-gray-100 bg-gray-50 p-3">
+<div class="size-10 overflow-hidden rounded-full bg-gray-200" data-alt="User profile picture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCjsnItXcf98xso09FBG7PWNpJcpFLJZ9WFm-5aVX_oB8disA1j-n8hFWfhzVO3nowvotqdvjVriZkh4pCRtKUiPUoQ_Yj_-T5wRTtt9WR94USXtP3dU8jsnz0_ImEb7JGIzVXXXSFbmvxDgtw1g_FecmEDb3g486CJFLDnXYFWP3VkTa0SMmAaon360ZGJe608h31XJkVGrxi6BUggQ0M3K8j8cRLfbKwHuKzSW886pFfKGTxDfejLTSVK6iVgjgVysVKBEoe8FmQ'); background-size: cover; background-position: center;"></div>
+<div class="flex flex-col">
+<p class="text-sm font-semibold text-slate-900">Alex Morgan</p>
+<p class="text-xs text-slate-500">Admin</p>
+</div>
+<button class="ml-auto text-slate-400 hover:text-slate-600">
+<span class="material-symbols-outlined">logout</span>
+</button>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto bg-background-light">
+<!-- Header -->
+<header class="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-gray-200 bg-white/80 px-6 backdrop-blur-md">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-slate-500">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="text-xl font-bold text-slate-900">Command Center</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
+<input class="h-10 w-64 rounded-full border border-gray-200 bg-gray-50 pl-10 pr-4 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Search metrics..." type="text"/>
+</div>
+<button class="relative rounded-full bg-gray-50 p-2 text-slate-500 hover:bg-gray-100 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute right-2 top-2 size-2 rounded-full bg-red-500 ring-2 ring-white"></span>
+</button>
+</div>
+</header>
+<div class="mx-auto max-w-[1600px] p-6 space-y-6">
+<!-- KPI Row -->
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+<!-- Card 1: Revenue -->
+<div class="group relative flex flex-col justify-between rounded-xl border border-gray-200 bg-white p-5 shadow-soft hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-sm font-medium text-slate-500">Total Revenue</p>
+<h3 class="mt-1 text-2xl font-bold text-slate-900">$124,500</h3>
+</div>
+<span class="flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-1 text-xs font-bold text-emerald-700">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                12%
+                            </span>
+</div>
+<div class="mt-4 flex h-12 items-end justify-between gap-1">
+<div class="w-full rounded-t bg-primary/20 group-hover:bg-primary h-[40%] transition-all"></div>
+<div class="w-full rounded-t bg-primary/20 group-hover:bg-primary h-[70%] transition-all"></div>
+<div class="w-full rounded-t bg-primary/20 group-hover:bg-primary h-[50%] transition-all"></div>
+<div class="w-full rounded-t bg-primary/20 group-hover:bg-primary h-[85%] transition-all"></div>
+<div class="w-full rounded-t bg-primary/20 group-hover:bg-primary h-[60%] transition-all"></div>
+<div class="w-full rounded-t bg-primary/20 group-hover:bg-primary h-[90%] transition-all"></div>
+<div class="w-full rounded-t bg-primary/20 group-hover:bg-primary h-[100%] transition-all"></div>
+</div>
+</div>
+<!-- Card 2: Users -->
+<div class="group relative flex flex-col justify-between rounded-xl border border-gray-200 bg-white p-5 shadow-soft hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-sm font-medium text-slate-500">Active Users</p>
+<h3 class="mt-1 text-2xl font-bold text-slate-900">8,420</h3>
+</div>
+<span class="flex items-center gap-1 rounded-full bg-blue-100 px-2 py-1 text-xs font-bold text-blue-700">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                5%
+                            </span>
+</div>
+<div class="mt-4 flex h-12 items-end justify-between gap-1">
+<div class="w-full rounded-t bg-secondary/20 group-hover:bg-secondary h-[30%] transition-all"></div>
+<div class="w-full rounded-t bg-secondary/20 group-hover:bg-secondary h-[45%] transition-all"></div>
+<div class="w-full rounded-t bg-secondary/20 group-hover:bg-secondary h-[60%] transition-all"></div>
+<div class="w-full rounded-t bg-secondary/20 group-hover:bg-secondary h-[50%] transition-all"></div>
+<div class="w-full rounded-t bg-secondary/20 group-hover:bg-secondary h-[75%] transition-all"></div>
+<div class="w-full rounded-t bg-secondary/20 group-hover:bg-secondary h-[65%] transition-all"></div>
+<div class="w-full rounded-t bg-secondary/20 group-hover:bg-secondary h-[80%] transition-all"></div>
+</div>
+</div>
+<!-- Card 3: Signups -->
+<div class="group relative flex flex-col justify-between rounded-xl border border-gray-200 bg-white p-5 shadow-soft hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-sm font-medium text-slate-500">New Signups</p>
+<h3 class="mt-1 text-2xl font-bold text-slate-900">1,240</h3>
+</div>
+<span class="flex items-center gap-1 rounded-full bg-indigo-100 px-2 py-1 text-xs font-bold text-indigo-700">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                18%
+                            </span>
+</div>
+<div class="mt-4 flex h-12 items-end justify-between gap-1">
+<div class="w-full rounded-t bg-accent/20 group-hover:bg-accent h-[20%] transition-all"></div>
+<div class="w-full rounded-t bg-accent/20 group-hover:bg-accent h-[40%] transition-all"></div>
+<div class="w-full rounded-t bg-accent/20 group-hover:bg-accent h-[30%] transition-all"></div>
+<div class="w-full rounded-t bg-accent/20 group-hover:bg-accent h-[50%] transition-all"></div>
+<div class="w-full rounded-t bg-accent/20 group-hover:bg-accent h-[60%] transition-all"></div>
+<div class="w-full rounded-t bg-accent/20 group-hover:bg-accent h-[80%] transition-all"></div>
+<div class="w-full rounded-t bg-accent/20 group-hover:bg-accent h-[70%] transition-all"></div>
+</div>
+</div>
+<!-- Card 4: Session Duration -->
+<div class="group relative flex flex-col justify-between rounded-xl border border-gray-200 bg-white p-5 shadow-soft hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-sm font-medium text-slate-500">Avg. Session</p>
+<h3 class="mt-1 text-2xl font-bold text-slate-900">4m 32s</h3>
+</div>
+<span class="flex items-center gap-1 rounded-full bg-rose-100 px-2 py-1 text-xs font-bold text-rose-700">
+<span class="material-symbols-outlined text-[14px]">trending_down</span>
+                                2%
+                            </span>
+</div>
+<div class="mt-4 flex h-12 items-end justify-between gap-1">
+<div class="w-full rounded-t bg-emerald-200/50 group-hover:bg-emerald-400 h-[80%] transition-all"></div>
+<div class="w-full rounded-t bg-emerald-200/50 group-hover:bg-emerald-400 h-[75%] transition-all"></div>
+<div class="w-full rounded-t bg-emerald-200/50 group-hover:bg-emerald-400 h-[70%] transition-all"></div>
+<div class="w-full rounded-t bg-emerald-200/50 group-hover:bg-emerald-400 h-[65%] transition-all"></div>
+<div class="w-full rounded-t bg-emerald-200/50 group-hover:bg-emerald-400 h-[60%] transition-all"></div>
+<div class="w-full rounded-t bg-emerald-200/50 group-hover:bg-emerald-400 h-[55%] transition-all"></div>
+<div class="w-full rounded-t bg-emerald-200/50 group-hover:bg-emerald-400 h-[50%] transition-all"></div>
+</div>
+</div>
+</div>
+<!-- Middle Row: Charts -->
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+<!-- Left: Revenue Breakdown Chart -->
+<div class="rounded-xl border border-gray-200 bg-white p-6 shadow-soft lg:col-span-2 flex flex-col h-[400px]">
+<div class="mb-6 flex items-center justify-between">
+<div>
+<h3 class="text-lg font-bold text-slate-900">Revenue Breakdown</h3>
+<p class="text-sm text-slate-500">Monthly recurring vs one-time payments</p>
+</div>
+<div class="flex gap-2 rounded-lg bg-gray-50 p-1">
+<button class="rounded-md bg-white px-3 py-1 text-xs font-medium text-slate-900 shadow-sm">12 Months</button>
+<button class="rounded-md px-3 py-1 text-xs font-medium text-slate-500 hover:bg-gray-200">30 Days</button>
+</div>
+</div>
+<!-- CSS Chart Placeholder -->
+<div class="flex-1 w-full flex items-end justify-between gap-4 px-2 pb-2">
+<!-- Y Axis Labels (simplified) -->
+<div class="absolute left-6 h-[260px] flex flex-col justify-between text-xs text-slate-400 pointer-events-none">
+<span>$100k</span>
+<span>$75k</span>
+<span>$50k</span>
+<span>$25k</span>
+<span>$0</span>
+</div>
+<!-- Chart Bars Loop -->
+<div class="flex flex-1 items-end justify-around h-full ml-8 gap-2 sm:gap-4">
+<!-- Month 1 -->
+<div class="flex w-full flex-col justify-end gap-1 h-[40%] group">
+<div class="w-full rounded-t bg-secondary h-[40%] opacity-90 group-hover:opacity-100"></div>
+<div class="w-full rounded-t bg-primary h-[60%] opacity-90 group-hover:opacity-100"></div>
+</div>
+<!-- Month 2 -->
+<div class="flex w-full flex-col justify-end gap-1 h-[55%] group">
+<div class="w-full rounded-t bg-secondary h-[35%] opacity-90 group-hover:opacity-100"></div>
+<div class="w-full rounded-t bg-primary h-[65%] opacity-90 group-hover:opacity-100"></div>
+</div>
+<!-- Month 3 -->
+<div class="flex w-full flex-col justify-end gap-1 h-[45%] group">
+<div class="w-full rounded-t bg-secondary h-[30%] opacity-90 group-hover:opacity-100"></div>
+<div class="w-full rounded-t bg-primary h-[70%] opacity-90 group-hover:opacity-100"></div>
+</div>
+<!-- Month 4 -->
+<div class="flex w-full flex-col justify-end gap-1 h-[70%] group">
+<div class="w-full rounded-t bg-secondary h-[40%] opacity-90 group-hover:opacity-100"></div>
+<div class="w-full rounded-t bg-primary h-[60%] opacity-90 group-hover:opacity-100"></div>
+</div>
+<!-- Month 5 -->
+<div class="flex w-full flex-col justify-end gap-1 h-[60%] group">
+<div class="w-full rounded-t bg-secondary h-[25%] opacity-90 group-hover:opacity-100"></div>
+<div class="w-full rounded-t bg-primary h-[75%] opacity-90 group-hover:opacity-100"></div>
+</div>
+<!-- Month 6 -->
+<div class="flex w-full flex-col justify-end gap-1 h-[85%] group">
+<div class="w-full rounded-t bg-secondary h-[30%] opacity-90 group-hover:opacity-100"></div>
+<div class="w-full rounded-t bg-primary h-[70%] opacity-90 group-hover:opacity-100"></div>
+</div>
+<!-- Month 7 -->
+<div class="flex w-full flex-col justify-end gap-1 h-[75%] group">
+<div class="w-full rounded-t bg-secondary h-[45%] opacity-90 group-hover:opacity-100"></div>
+<div class="w-full rounded-t bg-primary h-[55%] opacity-90 group-hover:opacity-100"></div>
+</div>
+<!-- Month 8 -->
+<div class="flex w-full flex-col justify-end gap-1 h-[65%] group">
+<div class="w-full rounded-t bg-secondary h-[40%] opacity-90 group-hover:opacity-100"></div>
+<div class="w-full rounded-t bg-primary h-[60%] opacity-90 group-hover:opacity-100"></div>
+</div>
+<!-- Month 9 -->
+<div class="flex w-full flex-col justify-end gap-1 h-[90%] group">
+<div class="w-full rounded-t bg-secondary h-[30%] opacity-90 group-hover:opacity-100"></div>
+<div class="w-full rounded-t bg-primary h-[70%] opacity-90 group-hover:opacity-100"></div>
+</div>
+<!-- Month 10 -->
+<div class="flex w-full flex-col justify-end gap-1 h-[80%] group">
+<div class="w-full rounded-t bg-secondary h-[35%] opacity-90 group-hover:opacity-100"></div>
+<div class="w-full rounded-t bg-primary h-[65%] opacity-90 group-hover:opacity-100"></div>
+</div>
+<!-- Month 11 -->
+<div class="flex w-full flex-col justify-end gap-1 h-[95%] group">
+<div class="w-full rounded-t bg-secondary h-[25%] opacity-90 group-hover:opacity-100"></div>
+<div class="w-full rounded-t bg-primary h-[75%] opacity-90 group-hover:opacity-100"></div>
+</div>
+<!-- Month 12 -->
+<div class="flex w-full flex-col justify-end gap-1 h-[88%] group">
+<div class="w-full rounded-t bg-secondary h-[30%] opacity-90 group-hover:opacity-100"></div>
+<div class="w-full rounded-t bg-accent h-[70%] opacity-90 group-hover:opacity-100"></div>
+</div>
+</div>
+</div>
+<div class="mt-4 flex justify-around pl-8 text-xs font-medium text-slate-500 uppercase tracking-wider">
+<span>Jan</span>
+<span>Feb</span>
+<span>Mar</span>
+<span>Apr</span>
+<span>May</span>
+<span>Jun</span>
+<span>Jul</span>
+<span>Aug</span>
+<span>Sep</span>
+<span>Oct</span>
+<span>Nov</span>
+<span>Dec</span>
+</div>
+</div>
+<!-- Right: Traffic Sources -->
+<div class="rounded-xl border border-gray-200 bg-white p-6 shadow-soft flex flex-col h-[400px]">
+<div class="mb-4">
+<h3 class="text-lg font-bold text-slate-900">Traffic Sources</h3>
+<p class="text-sm text-slate-500">Where your users are coming from</p>
+</div>
+<div class="flex flex-1 items-center justify-center relative">
+<!-- Conic Gradient Donut Chart -->
+<div class="relative size-48 rounded-full" style="background: conic-gradient(#3b82f6 0% 35%, #8b5cf6 35% 60%, #f43f5e 60% 85%, #10b981 85% 100%);">
+<div class="absolute inset-0 m-auto size-32 rounded-full bg-white flex items-center justify-center flex-col">
+<span class="text-3xl font-bold text-slate-900">85k</span>
+<span class="text-xs text-slate-500 uppercase">Visits</span>
+</div>
+</div>
+</div>
+<div class="mt-4 grid grid-cols-2 gap-4">
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-primary"></span>
+<div class="flex flex-col">
+<span class="text-xs text-slate-500">Direct</span>
+<span class="text-sm font-bold text-slate-900">35%</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-secondary"></span>
+<div class="flex flex-col">
+<span class="text-xs text-slate-500">Social</span>
+<span class="text-sm font-bold text-slate-900">25%</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-accent"></span>
+<div class="flex flex-col">
+<span class="text-xs text-slate-500">Organic</span>
+<span class="text-sm font-bold text-slate-900">25%</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-emerald-500"></span>
+<div class="flex flex-col">
+<span class="text-xs text-slate-500">Referral</span>
+<span class="text-sm font-bold text-slate-900">15%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Row: Activity & Transactions -->
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+<!-- Left: Recent Activity -->
+<div class="rounded-xl border border-gray-200 bg-white p-6 shadow-soft h-full">
+<div class="mb-6 flex items-center justify-between">
+<h3 class="text-lg font-bold text-slate-900">Recent Activity</h3>
+<button class="text-primary hover:underline text-sm font-medium">View All</button>
+</div>
+<div class="space-y-6 relative">
+<!-- Vertical Line -->
+<div class="absolute left-[19px] top-2 bottom-2 w-0.5 bg-gray-100"></div>
+<!-- Item 1 -->
+<div class="relative flex gap-4">
+<div class="relative z-10 flex size-10 flex-none items-center justify-center rounded-full bg-indigo-50 border border-indigo-100 text-indigo-600">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+</div>
+<div class="flex flex-col pt-1">
+<p class="text-sm font-semibold text-slate-900">New user registered</p>
+<p class="text-xs text-slate-500">Sarah Jenkins joined the team</p>
+<span class="mt-1 text-[10px] font-medium text-slate-400">2 mins ago</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="relative flex gap-4">
+<div class="relative z-10 flex size-10 flex-none items-center justify-center rounded-full bg-emerald-50 border border-emerald-100 text-emerald-600">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+</div>
+<div class="flex flex-col pt-1">
+<p class="text-sm font-semibold text-slate-900">Subscription upgraded</p>
+<p class="text-xs text-slate-500">Acme Corp upgraded to Pro Plan</p>
+<span class="mt-1 text-[10px] font-medium text-slate-400">1 hour ago</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="relative flex gap-4">
+<div class="relative z-10 flex size-10 flex-none items-center justify-center rounded-full bg-blue-50 border border-blue-100 text-primary">
+<span class="material-symbols-outlined text-[20px]">cloud_upload</span>
+</div>
+<div class="flex flex-col pt-1">
+<p class="text-sm font-semibold text-slate-900">New file uploaded</p>
+<p class="text-xs text-slate-500">Q3_Financial_Report.pdf</p>
+<span class="mt-1 text-[10px] font-medium text-slate-400">3 hours ago</span>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="relative flex gap-4">
+<div class="relative z-10 flex size-10 flex-none items-center justify-center rounded-full bg-rose-50 border border-rose-100 text-rose-500">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+</div>
+<div class="flex flex-col pt-1">
+<p class="text-sm font-semibold text-slate-900">Server Alert</p>
+<p class="text-xs text-slate-500">High CPU usage detected on Node-4</p>
+<span class="mt-1 text-[10px] font-medium text-slate-400">5 hours ago</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Latest Transactions -->
+<div class="rounded-xl border border-gray-200 bg-white p-6 shadow-soft lg:col-span-2 overflow-hidden flex flex-col">
+<div class="mb-6 flex items-center justify-between">
+<h3 class="text-lg font-bold text-slate-900">Latest Transactions</h3>
+<button class="flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-gray-50">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                                Filter
+                            </button>
+</div>
+<div class="overflow-x-auto flex-1">
+<table class="w-full text-left">
+<thead class="border-b border-gray-100 text-xs font-semibold uppercase text-slate-500">
+<tr>
+<th class="px-4 py-3">Customer</th>
+<th class="px-4 py-3">Date</th>
+<th class="px-4 py-3">Amount</th>
+<th class="px-4 py-3">Status</th>
+<th class="px-4 py-3 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-50 text-sm">
+<!-- Row 1 -->
+<tr class="group hover:bg-gray-50/50 transition-colors">
+<td class="px-4 py-3">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-gray-200" data-alt="Avatar of Liam Johnson" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBXnBSc3GnKaUYV8dDBZeP3kC990LNFbEaNUKMdDR41PPrmK9AcBBmWIFBlxoKJsthwDrl4HKDJOo54OTkbNmhECH-YtSrHa5IXqQxFmiP86kMOBLzDeoSP4pSNyDVFpp9chZO1qk5FTjdELRJFZzhmVXu4Ufb-gw-ItuIVWuX_mpt5cu4ejLqcA1nn-LEKBulnOQkaFd1n4Nq42Zhbq104pPBHUmF9oQyuLsCxMVL9PpSSemXmhhih5mAPtacfxACDzMo91ZyGGTM'); background-size: cover; background-position: center;"></div>
+<div class="flex flex-col">
+<span class="font-medium text-slate-900">Liam Johnson</span>
+<span class="text-xs text-slate-500">liam@example.com</span>
+</div>
+</div>
+</td>
+<td class="px-4 py-3 text-slate-500">Oct 24, 2024</td>
+<td class="px-4 py-3 font-semibold text-slate-900">$1,200.00</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
+                                                Paid
+                                            </span>
+</td>
+<td class="px-4 py-3 text-right">
+<button class="text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-gray-50/50 transition-colors">
+<td class="px-4 py-3">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-gray-200" data-alt="Avatar of Olivia Smith" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAgibA_qJzNBPuIMARa64KI_YEFGKArQS5z3Hgm5YLSwJOBpa_HxXAueBjt7UVz9aCco3ls1VkUYsnoGP4ZBNtTdEUW9VyDQjo1hsZDst9TmOvDUP3jVyzRhUif7SIJSGKteKP-Kg9YDnzpsOr9Hi4hBMJGGRMWMCQhrpbEQW1J-rgId0KWoE4cD3NOlPMI31vDDSIVjTKm3g-_xAi7mIshRAlqTbXNCG32XuOqv1IqG_dkqUoklm1UDAfvM_dhyq7yKrtLzrBQ4Hk'); background-size: cover; background-position: center;"></div>
+<div class="flex flex-col">
+<span class="font-medium text-slate-900">Olivia Smith</span>
+<span class="text-xs text-slate-500">olivia@design.co</span>
+</div>
+</div>
+</td>
+<td class="px-4 py-3 text-slate-500">Oct 23, 2024</td>
+<td class="px-4 py-3 font-semibold text-slate-900">$850.00</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-bold text-blue-800">
+                                                Pending
+                                            </span>
+</td>
+<td class="px-4 py-3 text-right">
+<button class="text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-gray-50/50 transition-colors">
+<td class="px-4 py-3">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-gray-200" data-alt="Avatar of Noah Williams" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC9EcVcwOQm-P2_VoOTvHYP5EXtsFzWL79SHt39DYrYMZFAi_HrdlItsV3KaEfH5VeNp0ARtbc4JJJOjQkXCfqBA7TtyJAzYALaRR7Qlpclr_e6Yvf0S2R9JnMTfyRHCl4EGPO2jn4TzJ8xAKanbQNINCbdlS0pyKIYzhqnbUzyd8P790ow775H_woiVec2EE5kcVPu4JZOB4Rv-5KB_dSKd40xq-t1EsJi5EmLl_fj1da00eA0DP9hHSAfwPWWxmgJaufHy2cq5YQ'); background-size: cover; background-position: center;"></div>
+<div class="flex flex-col">
+<span class="font-medium text-slate-900">Noah Williams</span>
+<span class="text-xs text-slate-500">noah@tech.io</span>
+</div>
+</div>
+</td>
+<td class="px-4 py-3 text-slate-500">Oct 22, 2024</td>
+<td class="px-4 py-3 font-semibold text-slate-900">$2,400.00</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-rose-800">
+                                                Overdue
+                                            </span>
+</td>
+<td class="px-4 py-3 text-right">
+<button class="text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="group hover:bg-gray-50/50 transition-colors">
+<td class="px-4 py-3">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-gray-200" data-alt="Avatar of James Brown" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBhnQsf04RpV6vW5FlhGMKDUbQpLg5691chz4lMZ0WT3RclorhjVNNl7vtl4SwRGqTLswfJrUkpdeUlFDqwWJig65qTCsZczFWqUV_fFQ9z306mnx-e9pMFmjwFO8QJgK2BOeZAV9Cm0aFu9-ivzn9fxoVgGAN2FTejLHOWe46mToH3JbZO44S2GmNO3-MzqE6I84JPykWALH_5nEAyydQeT1nzPHNQfTWFDHMBWvzKNR63eureYAzFf0lpW9XDjvP2H4PzeMdPBH8'); background-size: cover; background-position: center;"></div>
+<div class="flex flex-col">
+<span class="font-medium text-slate-900">James Brown</span>
+<span class="text-xs text-slate-500">james@corp.net</span>
+</div>
+</div>
+</td>
+<td class="px-4 py-3 text-slate-500">Oct 21, 2024</td>
+<td class="px-4 py-3 font-semibold text-slate-900">$150.00</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
+                                                Paid
+                                            </span>
+</td>
+<td class="px-4 py-3 text-right">
+<button class="text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
